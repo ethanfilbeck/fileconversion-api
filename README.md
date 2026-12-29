@@ -1,6 +1,8 @@
 # PDFToolsHub
 
-PDF tools on Cloudflare Workers. You can merge, split and compress PDFs. Files are processed in memory and sent straight back. Nothing is stored.
+PDF tools on Cloudflare Workers. You can merge, split and compress PDFs. The tools process files in memory, send them straight back and don't keep them. Signed-in users can choose to save files to their account.
+
+**Try it:** https://fileconversion-api.ethanfilbeck.workers.dev
 
 ## API
 
@@ -16,7 +18,6 @@ PDF tools on Cloudflare Workers. You can merge, split and compress PDFs. Files a
 | `POST /api/files` | *(signed in)* `file` | saves a file (10MB max, 50 files per user) |
 | `GET /api/files/:id` | *(signed in)* | downloads one of your files |
 | `DELETE /api/files/:id` | *(signed in)* | deletes one of your files |
-
 | `GET /api/plans` | | plan names and limits, and whether billing is on |
 | `POST /api/billing/checkout` | *(signed in)* JSON `{ "plan": "pro" }` | `{ url }` for Stripe Checkout |
 | `POST /api/billing/portal` | *(signed in)* | `{ url }` for the Stripe customer portal |
